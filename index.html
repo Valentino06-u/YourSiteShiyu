@@ -1550,6 +1550,240 @@
     margin: .8rem 0 0;
   }
 
+  /* =====================================================================
+     NATALE
+     - il countdown e' sempre visibile
+     - tutto il resto (tema, luci, neve, slitta, gioco) c'e' solo quando body ha la classe christmas-mode
+     ===================================================================== */
+  body.christmas-mode{
+    --pink: #FFD3D3;
+    --pink-deep: #C8102E;
+    --lavender: #D3EFD7;
+    --butter: #FFF0A8;
+    --mint: #BFE6C8;
+  }
+  .xmas-only{ display:none; }
+  body.christmas-mode .xmas-only{ display:inline-block; }
+  .game-tab.xmas-tab{ display:none; }
+  body.christmas-mode .game-tab.xmas-tab{ display:inline-block; }
+
+  body.christmas-mode .hero h1::before{ content:'🎅 '; }
+  body.christmas-mode .hero h1::after{ content:' 🎄'; }
+  body.christmas-mode .section-kicker::before{ content:'❄ '; }
+  body.christmas-mode .section-kicker::after{ content:' ❄'; }
+
+  /* luci di Natale appese in alto */
+  .xmas-lights{
+    display:none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 46px;
+    padding: 0 .5rem;
+    justify-content: space-around;
+    align-items: flex-start;
+    z-index: 700;
+    pointer-events: none;
+  }
+  body.christmas-mode .xmas-lights{ display:flex; }
+  .xmas-lights::before{
+    content:'';
+    position:absolute;
+    top: 5px; left: 0; right: 0;
+    height: 3px;
+    background: #24402B;
+    border-radius: 2px;
+  }
+  .xmas-bulb{
+    position: relative;
+    width: 14px;
+    height: 22px;
+    margin-top: 7px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: var(--c, #FF3B3B);
+    box-shadow: 0 0 12px 3px var(--c, #FF3B3B);
+    animation: bulb-twinkle 1.6s ease-in-out infinite;
+  }
+  .xmas-bulb::before{
+    content:'';
+    position:absolute;
+    top: -5px; left: 50%;
+    width: 8px; height: 6px;
+    margin-left: -4px;
+    background: #24402B;
+    border-radius: 2px 2px 0 0;
+  }
+  .xmas-bulb:nth-child(even){ margin-top: 13px; }
+  @keyframes bulb-twinkle{
+    0%, 100%{ opacity: 1; filter: brightness(1.15); }
+    50%{ opacity: .45; filter: brightness(.8); }
+  }
+
+  /* slitta di Babbo Natale che attraversa lo schermo */
+  .xmas-sleigh{
+    position: fixed;
+    left: 0;
+    font-size: 2.4rem;
+    white-space: nowrap;
+    z-index: 650;
+    pointer-events: none;
+    animation: sleigh-fly 14s linear forwards;
+  }
+  @keyframes sleigh-fly{
+    from{ transform: translateX(100vw); }
+    to{ transform: translateX(-100%); }
+  }
+
+  /* countdown di Natale (sempre visibile) */
+  .xmas-box{
+    position: relative;
+    padding: 2.4rem 1.5rem 2.2rem;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FFF6F6 0%, #EAF8EC 100%);
+    border-color: #1F6B3A;
+    box-shadow: 0 10px 0 rgba(200,16,46,.25);
+  }
+  .xmas-box .count-cell:nth-child(odd){ background:#FFD9DC; border-color:#C8102E; }
+  .xmas-box .count-cell:nth-child(even){ background:#D6F2DB; border-color:#1F6B3A; }
+  .xmas-box .count-cell:nth-child(odd) .num{ color:#C8102E; }
+  .xmas-box .count-cell:nth-child(even) .num{ color:#1F6B3A; }
+  .xmas-hint{
+    font-family:'Baloo 2';
+    font-weight: 700;
+    color: var(--plum-soft);
+    margin-top: 1.3rem;
+  }
+
+  /* scheda del 25 dicembre */
+  .xmas-card-box{
+    position: relative;
+    overflow: hidden;
+    padding: 2.4rem 1.6rem 2.6rem;
+    text-align: center;
+    background: linear-gradient(160deg, #FFF6F6 0%, #FFE3E6 45%, #DDF3E1 100%);
+    border: 4px double #1F6B3A;
+  }
+  .xmas-card-big{ font-size: 2.6rem; letter-spacing: .4rem; margin-bottom: .6rem; }
+  .xmas-card-text{
+    font-family:'Baloo 2';
+    font-weight: 600;
+    color: var(--plum);
+    line-height: 2;
+    font-size: 1.06rem;
+    white-space: pre-line;
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+  .xmas-santa-list{
+    margin: 1.8rem auto 0;
+    max-width: 26rem;
+    padding: 1.1rem 1.2rem;
+    background: rgba(255,255,255,.85);
+    border: 3px dashed #C8102E;
+    border-radius: 18px;
+    font-family:'Baloo 2';
+    font-weight: 700;
+    color: var(--plum);
+  }
+  .xmas-santa-title{ color:#C8102E; font-size: 1.1rem; margin-bottom: .5rem; }
+  .xmas-santa-row{ line-height: 1.9; font-size: .98rem; }
+
+  /* gioco: decora l'albero */
+  .xmas-palette{
+    display:flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    justify-content: center;
+    margin-bottom: 1.1rem;
+  }
+  .xmas-item{
+    font-size: 1.4rem;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 3px solid var(--plum);
+    background: white;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+  }
+  .xmas-item.active{
+    background: var(--lavender);
+    box-shadow: 0 0 0 3px white, 0 0 0 6px var(--plum);
+  }
+  .xmas-tree-area{ padding-top: 22px; }
+  .xmas-tree-wrap{
+    position: relative;
+    width: 280px;
+    max-width: 100%;
+    height: 300px;
+    margin: 0 auto;
+  }
+  .xmas-tree{
+    position:absolute;
+    inset: 0;
+    cursor: pointer;
+    background: linear-gradient(180deg, #34A853 0%, #1B6B34 100%);
+    clip-path: polygon(50% 0%, 78% 30%, 62% 30%, 90% 60%, 72% 60%, 100% 100%, 0% 100%, 28% 60%, 10% 60%, 38% 30%, 22% 30%);
+  }
+  .xmas-ornaments{
+    position:absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .xmas-ornament{
+    position:absolute;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+    line-height: 1;
+    animation: ornament-pop .35s ease-out;
+  }
+  @keyframes ornament-pop{
+    0%{ transform: translate(-50%, -50%) scale(.2); opacity: 0; }
+    70%{ transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+    100%{ transform: translate(-50%, -50%) scale(1); }
+  }
+  .xmas-tree-area.lights-on .xmas-ornament{
+    animation: ornament-glow 1.3s ease-in-out infinite alternate;
+  }
+  @keyframes ornament-glow{
+    from{ transform: translate(-50%, -50%) scale(1); filter: brightness(1); }
+    to{ transform: translate(-50%, -50%) scale(1.12); filter: brightness(1.4) drop-shadow(0 0 6px #FFE066); }
+  }
+  .xmas-tree-bulb{
+    position:absolute;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--c, #FFD23F);
+    box-shadow: 0 0 8px 2px var(--c, #FFD23F);
+    transform: translate(-50%, -50%);
+    animation: bulb-twinkle 1.4s ease-in-out infinite;
+  }
+  .xmas-treetop{
+    position:absolute;
+    top: -20px; left: 50%;
+    font-size: 2rem;
+    line-height: 1;
+    animation: star-pulse 1.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes star-pulse{
+    0%, 100%{ transform: translateX(-50%) scale(1); }
+    50%{ transform: translateX(-50%) scale(1.2); }
+  }
+  .xmas-trunk{
+    width: 34px; height: 36px;
+    margin: -2px auto 0;
+    background: #7A4B2E;
+    border-radius: 0 0 6px 6px;
+  }
+  .xmas-tools{
+    display:flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    justify-content: center;
+    margin-top: 1.1rem;
+  }
+
   footer{
     text-align:center;
     padding: 3rem 1.5rem 4rem;
@@ -1563,6 +1797,7 @@
 
 <div class="site-confetti-container" id="site-confetti-container"></div>
 <div class="apology-container" id="apology-container"></div>
+<div class="xmas-lights" id="xmas-lights"></div>
 
 <div class="hero">
   <span class="sticker" style="top:12%; left:10%; animation-delay:0s;">✨</span>
@@ -1575,6 +1810,13 @@
   <span class="sticker night-only" style="top:15%; right:22%; animation-delay:1.9s;">⭐</span>
   <span class="sticker night-only" style="bottom:30%; left:14%; animation-delay:2.8s;">✨</span>
   <span class="sticker night-only" style="bottom:25%; right:16%; animation-delay:1.2s;">⭐</span>
+  <span class="sticker xmas-only" style="top:9%; right:30%; animation-delay:.4s;">🎅</span>
+  <span class="sticker xmas-only" style="top:27%; left:21%; animation-delay:1.3s;">🦌</span>
+  <span class="sticker xmas-only" style="bottom:27%; right:22%; animation-delay:2.2s;">🎁</span>
+  <span class="sticker xmas-only" style="bottom:9%; left:36%; animation-delay:.9s;">⛄</span>
+  <span class="sticker xmas-only" style="top:50%; left:2%; animation-delay:1.7s;">🎄</span>
+  <span class="sticker xmas-only" style="top:56%; right:3%; animation-delay:2.6s;">🔔</span>
+  <span class="sticker xmas-only" style="top:22%; right:44%; animation-delay:.2s;">❄️</span>
 
   <div class="eyebrow">網路的一個小角落</div>
   <div class="valentine-banner" id="valentine-banner"></div>
@@ -1953,6 +2195,61 @@
   </div>
 </section>
 
+<!-- ============================================================
+     NATALE - SCHEDA DEL 25 DICEMBRE (si vede solo nei giorni di Natale)
+============================================================ -->
+<section id="xmas-card" class="temp-message-section">
+  <span class="sticker" style="top:5%; left:8%; animation-delay:.3s;">🎄</span>
+  <span class="sticker" style="top:9%; right:9%; animation-delay:1.6s;">🎁</span>
+  <span class="sticker" style="bottom:7%; left:9%; animation-delay:2.1s;">⛄</span>
+  <span class="sticker" style="bottom:10%; right:8%; animation-delay:1s;">🔔</span>
+
+  <div class="section-kicker">圣诞快乐</div>
+  <h2 class="section-title">我们的第一个圣诞节 🎄</h2>
+
+  <div class="card xmas-card-box">
+    <div class="xmas-card-big">🎅🎄🎁</div>
+    <p class="xmas-card-text">圣诞快乐，诗雨！🎄
+这是我们一起过的第一个圣诞节，
+我真的好开心，好开心。🥹
+
+愿你的今天有雪一样的温柔，
+有热可可一样的温暖，
+还有我，一直一直在你身边。
+
+我给你准备了一棵小小的圣诞树，
+就藏在“游戏”里，
+快去把它装饰得漂漂亮亮吧 🎁
+
+圣诞快乐，我的小猫咪。🐈‍⬛🖤
+—— 永远爱你的小猫咪 🎅</p>
+
+    <div class="xmas-santa-list">
+      <div class="xmas-santa-title">🎅 圣诞老人的名单 📜</div>
+      <div class="xmas-santa-row">✅ 乖孩子名单：诗雨（被爱得最多的那一个 💗）</div>
+      <div class="xmas-santa-row">❌ 淘气名单：没有任何名字 😇</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NATALE - COUNTDOWN (sempre visibile)
+============================================================ -->
+<section id="xmas-countdown">
+  <span class="sticker" style="top:6%; left:8%; animation-delay:.3s;">🎄</span>
+  <span class="sticker" style="top:10%; right:9%; animation-delay:1.5s;">❄️</span>
+  <span class="sticker" style="bottom:8%; left:10%; animation-delay:2.2s;">🎁</span>
+  <span class="sticker" style="bottom:11%; right:9%; animation-delay:1s;">⛄</span>
+
+  <div class="section-kicker" id="xmas-kicker">我们的第一个圣诞节</div>
+  <h2 class="section-title" id="xmas-title">距离圣诞节还有 🎄</h2>
+
+  <div class="card xmas-box">
+    <div class="countdown-grid" id="xmas-countdown-grid"></div>
+    <div class="xmas-hint" id="xmas-hint">❄️ 圣诞节那天，会有小惊喜哦 🎁</div>
+  </div>
+</section>
+
 <section id="foto">
   <div class="section-kicker">一刻一刻</div>
   <h2 class="section-title">我們兩個</h2>
@@ -2212,6 +2509,7 @@
     <button class="game-tab" onclick="showGame('nim')" id="tab-nim">🔥 比賽</button>
     <button class="game-tab" onclick="showGame('draw')" id="tab-draw">🎨 畫畫</button>
     <button class="game-tab" onclick="showGame('catch')" id="tab-catch">💗 接愛心</button>
+    <button class="game-tab xmas-tab" onclick="showGame('xmas')" id="tab-xmas">🎄 圣诞树</button>
   </div>
 
   <!-- Tris -->
@@ -2282,6 +2580,27 @@
     <div class="catch-area" id="catch-area"></div>
     <div class="game-message" id="catch-message"></div>
     <button class="game-reset" onclick="startCatchGame()">▶ 開始</button>
+  </div>
+
+  <!-- Natale: decora l'albero -->
+  <div class="game-panel card game-box" id="panel-xmas">
+    <p class="section-sub" style="margin-bottom:.9rem;">选一个装饰，再点一下圣诞树，把它挂上去 🎄</p>
+    <div class="xmas-palette" id="xmas-palette"></div>
+    <div class="xmas-tree-area" id="xmas-tree-area">
+      <div class="xmas-tree-wrap" id="xmas-tree-wrap">
+        <div class="xmas-tree" id="xmas-tree" onclick="xmasTreeClick(event)"></div>
+        <div class="xmas-ornaments" id="xmas-ornaments"></div>
+        <div class="xmas-treetop">🌟</div>
+      </div>
+      <div class="xmas-trunk"></div>
+    </div>
+    <div class="xmas-tools">
+      <button class="tool-btn" onclick="undoXmasOrnament()">↩️ 撤销</button>
+      <button class="tool-btn" onclick="clearXmasOrnaments()">🗑️ 清除</button>
+      <button class="tool-btn" id="xmas-lights-btn" onclick="toggleXmasLights()">💡 亮灯</button>
+    </div>
+    <div class="game-message" id="xmas-message"></div>
+    <button class="game-reset" onclick="finishXmasTree()">🎉 完成!</button>
   </div>
 </section>
 
@@ -2390,6 +2709,36 @@
   // (definiti qui, PRIMA di setTheme, perche' setTheme li richiama subito)
   // =========================================================
   var nightMessages = [
+    '晚安，今天也谢谢你出现在我的生活里 🌙💗',
+    '外面好冷，记得把被子盖好哦 🧣🛏️',
+    '闭上眼睛，我在梦里等你 😴🖤',
+    '今天的星星都在替我说晚安 ⭐🌙',
+    '晚安小猫咪，明天也要开开心心 🐈\u200d⬛💤',
+    '睡前偷偷亲你一下 💋 晚安',
+    '就算今天很累，也要记得你很棒 🥹💗 晚安',
+    '晚安啦，愿你的梦里没有烦恼，只有糖果 🍬🌙',
+    '我把今天最后一个想念留给你，晚安 💭🖤',
+    '圣诞节越来越近了，我们的第一个圣诞节，晚安 🎄💗',
+    '把手机放下，闭上眼睛，我抱抱你 🤗🌙',
+    '今晚的月亮好温柔，像你一样，晚安 🌕🖤',
+    '晚安，不管发生什么，我都在你这边 🫂💗',
+    '明天又是新的一天，我们一起加油 💪🌙',
+    '我偷偷数过，今天想了你好多好多次，晚安 💭💗',
+    '睡个好觉，梦见我的话，要记得告诉我 😳🌙',
+    '晚安，我的小宝贝，好梦成真 ✨🛌',
+    '今天辛苦了，让我给你一个超级大的晚安抱抱 🫂🖤',
+    '愿你的梦里有雪、有热可可，还有我 ☃️☕',
+    '晚安，明天见，我会一直想你 🌙💞',
+    '如果睡不着，就想想我，我也在想你 😽🖤',
+    '好好休息，你值得最温柔的夜晚 🌌💗',
+    '小猫咪该睡觉啦，晚安喵 🐈\u200d⬛💤',
+    '把今天所有的不开心都关在门外，晚安 🚪🌙',
+    '晚安，愿你明天醒来第一眼就是好心情 ☀️💗',
+    '今晚我也在对着月亮想你，晚安 🌙💭',
+    '谢谢你今天又让我多爱了你一点，晚安 💗🥰',
+    '盖好被子，暖暖地睡，我的爱会陪着你 🛏️🖤',
+    '晚安哦，我最爱的诗雨 💋🌙',
+    '夜深了，好梦，明天我们继续相爱 🖤🌟',
     '晚安,我的愛人,做個好夢 🌙💤',
     '今天也辛苦了,早點休息哦 😴🖤',
     '想你想到要睡著了,晚安 💗🌛',
@@ -2412,6 +2761,36 @@
     '就算隔著海,我還是最想妳,晚安 🌊🌙'
   ];
   var morningMessages = [
+    '早安！今天也是被我偷偷想念的一天 ☀️💗',
+    '天气变冷啦，出门记得穿暖和一点 🧣☀️',
+    '早安小猫咪，今天也要元气满满喵 🐈\u200d⬛🌞',
+    '醒来了吗？给你一个超大的早安抱抱 🤗☀️',
+    '早安，圣诞节一天比一天近了 🎄🌞',
+    '早安，今天也要记得喝热热的水哦 ☕💗',
+    '新的一天，新的好运，都给你 🍀☀️',
+    '早安，愿你今天遇到的每一件事都温柔 🌸🖤',
+    '起床啦，太阳都在等你 🌅💗',
+    '早安，今天的你也一定闪闪发光 ✨🌞',
+    '睁开眼的第一秒，我就想你了 🥰☀️',
+    '早安，不管今天多忙，都记得吃早餐 🥐🍳',
+    '早安，我的天使小猫咪 😇🐈\u200d⬛',
+    '今天也要相信自己，因为我一直相信你 💪🖤',
+    '早安呀，先亲一下再起床 💋☀️',
+    '新的一天，我们一起加油 🌟💗',
+    '早安，今天也要记得笑一笑 😊🌞',
+    '窗外好冷，但是想到你，心里暖暖的 ❄️💗',
+    '早安，愿你今天的心情像棉花糖一样软软甜甜 🍬☀️',
+    '早安，把我的好运装进你的口袋里 🍀💌',
+    '早安，今天也是爱你的一天 💗🌞',
+    '起床啦，小懒猫，我在这里等你 🐱☀️',
+    '早安，不管你在哪里，我的心都朝着你 🧭💗',
+    '早安，今天的你，依然是我最想见的人 🖤☀️',
+    '一杯热咖啡，加上一句早安，再加上我的爱 ☕💞',
+    '早安，愿你的今天像圣诞节前夕一样充满期待 🎁🌞',
+    '早安，别忘了你很棒，也很被爱着 🥹💗',
+    '早安，今天也请多爱自己一点点 🌷🖤',
+    '新的一天开始了，我的第一个念头还是你 ☀️💭',
+    '早安，诗雨，我今天也会努力变成更好的人 🌞🖤',
     '早安!新的一天開始囉 ☀️💗',
     '醒來第一件事就是想你,早安 😊🌞',
     '早安,今天也要元氣滿滿哦 💪☀️',
@@ -2434,8 +2813,36 @@
     '早安,想妳的心情比咖啡因還提神 ☕💗'
   ];
 
-  // Il ciclo dei messaggi parte da oggi (indice 0), poi avanza di uno ogni giorno
-  var messageAnchorDate = new Date(2026, 8, 16, 0, 0, 0);
+  // =========================================================
+  // NATALE: configurazione (le cose di Natale si accendono il 25 dicembre)
+  // ---- Per vederle SUBITO in anteprima: metti CHRISTMAS_PREVIEW = true (poi rimettilo false) ----
+  // ---- Per farle durare piu' giorni: cambia CHRISTMAS_LAST_DAY (es. 31) ----
+  // (definite qui, PRIMA di updateDayNightMode e setTheme, che le usano subito)
+  // =========================================================
+  var CHRISTMAS_PREVIEW = false;
+  var CHRISTMAS_FIRST_DAY = 25;
+  var CHRISTMAS_LAST_DAY = 25;
+
+  function isChristmasNow(){
+    if(CHRISTMAS_PREVIEW) return true;
+    var n = new Date();
+    return n.getMonth() === 11 && n.getDate() >= CHRISTMAS_FIRST_DAY && n.getDate() <= CHRISTMAS_LAST_DAY;
+  }
+
+  function applyChristmasClass(){
+    document.body.classList.toggle('christmas-mode', isChristmasNow());
+  }
+
+  // Messaggio speciale di buongiorno / buonanotte nei giorni di Natale
+  function getChristmasBanner(isNight){
+    var first = (new Date().getFullYear() === 2026) ? '今天是我们的第一个圣诞节 ' : '';
+    return isNight
+      ? '圣诞快乐，晚安，我最好的圣诞礼物就是你 🎁🌙🖤'
+      : '圣诞快乐！' + first + '🎄🎅💗';
+  }
+
+  // Il ciclo dei messaggi parte da oggi (indice 0, i messaggi NUOVI per primi), poi avanza di uno ogni giorno
+  var messageAnchorDate = new Date(2026, 11, 22, 0, 0, 0);
 
   function updateDayNightMode(){
     var now = new Date();
@@ -2444,10 +2851,15 @@
 
     document.body.classList.toggle('night-mode', isNight);
 
-    var daysSinceAnchor = Math.floor((now - messageAnchorDate) / 86400000);
-    var dayIndex = ((daysSinceAnchor % 20) + 20) % 20;
     var banner = document.getElementById('daynight-banner');
-    banner.textContent = isNight ? nightMessages[dayIndex] : morningMessages[dayIndex];
+    if(isChristmasNow()){
+      banner.textContent = getChristmasBanner(isNight);
+    } else {
+      var daysSinceAnchor = Math.floor((wallClockMs(now) - wallClockMs(messageAnchorDate)) / 86400000);
+      var list = isNight ? nightMessages : morningMessages;
+      var dayIndex = ((daysSinceAnchor % list.length) + list.length) % list.length;
+      banner.textContent = list[dayIndex];
+    }
     banner.classList.add('show');
   }
 
@@ -2461,6 +2873,7 @@
     });
     try{ localStorage.setItem('shiyuSiteTheme', name); }catch(e){}
     updateDayNightMode();
+    applyChristmasClass();
   }
 
   (function initTheme(){
@@ -3102,6 +3515,250 @@
   setInterval(checkMonthlyAnniversary, 30000);
 
   // =========================================================
+  // NATALE
+  // - il countdown e' sempre visibile
+  // - luci, neve, slitta, scheda e gioco dell'albero compaiono solo nei giorni di Natale
+  //   (vedi CHRISTMAS_PREVIEW / CHRISTMAS_FIRST_DAY / CHRISTMAS_LAST_DAY in alto)
+  // =========================================================
+  var xmasSnowLaunched = false;
+  var xmasSleighInterval = null;
+
+  // Luci appese in alto (si costruiscono subito, si vedono solo a Natale)
+  function buildXmasLights(){
+    var wrap = document.getElementById('xmas-lights');
+    if(!wrap || wrap.children.length) return;
+    var colors = ['#FF3B3B', '#FFD23F', '#3BD16F', '#3B9CFF', '#FF7ACD'];
+    for(var i = 0; i < 28; i++){
+      var bulb = document.createElement('span');
+      bulb.className = 'xmas-bulb';
+      bulb.style.setProperty('--c', colors[i % colors.length]);
+      bulb.style.animationDelay = ((i % 7) * 0.25) + 's';
+      wrap.appendChild(bulb);
+    }
+  }
+
+  // Neve e decorazioni che cadono su tutto il sito
+  function launchXmasSnow(){
+    var container = document.getElementById('site-confetti-container');
+    var pieces = ['❄️','❄️','❄️','❅','✨','🎄','🎁','⭐'];
+    for(var i = 0; i < 70; i++){
+      var span = document.createElement('span');
+      span.className = 'site-confetti-piece xmas-piece';
+      span.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+      span.style.left = (Math.random() * 100) + '%';
+      span.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+      span.style.animationDuration = (6 + Math.random() * 6) + 's';
+      span.style.animationDelay = (Math.random() * 8) + 's';
+      container.appendChild(span);
+    }
+  }
+
+  // Babbo Natale con la slitta che attraversa lo schermo
+  function launchSleigh(){
+    var el = document.createElement('div');
+    el.className = 'xmas-sleigh';
+    el.textContent = '🦌🦌🛷🎅';
+    el.style.top = (9 + Math.random() * 22) + '%';
+    document.body.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 15000);
+  }
+
+  function checkChristmas(){
+    var active = isChristmasNow();
+    applyChristmasClass();
+    document.getElementById('xmas-card').classList.toggle('show', active);
+
+    if(active){
+      if(!xmasSnowLaunched){
+        xmasSnowLaunched = true;
+        launchXmasSnow();
+      }
+      if(!xmasSleighInterval){
+        launchSleigh();
+        xmasSleighInterval = setInterval(launchSleigh, 25000);
+      }
+    } else {
+      if(xmasSleighInterval){ clearInterval(xmasSleighInterval); xmasSleighInterval = null; }
+      if(xmasSnowLaunched){
+        xmasSnowLaunched = false;
+        document.querySelectorAll('.xmas-piece').forEach(function(el){ el.remove(); });
+      }
+      // se la scheda del gioco di Natale era aperta, torna al Tris
+      var panel = document.getElementById('panel-xmas');
+      if(panel && panel.classList.contains('active')){ showGame('ttt'); }
+    }
+  }
+
+  // ---- Countdown verso il 25 dicembre (sempre visibile) ----
+  function updateXmasCountdown(){
+    var now = new Date();
+    var grid = document.getElementById('xmas-countdown-grid');
+    var title = document.getElementById('xmas-title');
+    var kicker = document.getElementById('xmas-kicker');
+    var hint = document.getElementById('xmas-hint');
+
+    var isDay = (now.getMonth() === 11 && now.getDate() === 25);
+    // dopo il 25 il countdown punta al Natale dell'anno dopo
+    var targetYear = (now.getMonth() === 11 && now.getDate() > 25) ? now.getFullYear() + 1 : now.getFullYear();
+    var ordinals = ['一','二','三','四','五','六','七','八','九','十'];
+    var n = targetYear - 2025;
+    kicker.textContent = '我们的第' + (ordinals[n - 1] || n) + '个圣诞节';
+
+    if(isDay){
+      grid.style.display = 'none';
+      title.textContent = '圣诞快乐！🎄🎉';
+      hint.textContent = '🎅 圣诞快乐，我的小猫咪 🖤';
+      return;
+    }
+
+    grid.style.display = 'flex';
+    title.textContent = '距离圣诞节还有 🎄';
+    hint.textContent = '❄️ 圣诞节那天，会有小惊喜哦 🎁';
+
+    var target = new Date(targetYear, 11, 25, 0, 0, 0);
+    var diffMs = wallClockMs(target) - wallClockMs(now);
+    if(diffMs < 0){ diffMs = 0; }
+    var totalSeconds = Math.floor(diffMs / 1000);
+    var days = Math.floor(totalSeconds / 86400);
+    var hours = Math.floor((totalSeconds % 86400) / 3600);
+    var minutes = Math.floor((totalSeconds % 3600) / 60);
+    var seconds = totalSeconds % 60;
+    grid.innerHTML =
+      cell(days, '天') +
+      cell(hours, '小时') +
+      cell(minutes, '分钟') +
+      cell(seconds, '秒');
+  }
+
+  // ---- Gioco: decora l'albero di Natale ----
+  var XMAS_TREE_POLY = [[50,0],[78,30],[62,30],[90,60],[72,60],[100,100],[0,100],[28,60],[10,60],[38,30],[22,30]];
+  var xmasItems = ['🔴','🟡','🔵','⭐','🎁','🔔','🍬','🖤','🐈\u200d⬛','❄️','🧦'];
+  var xmasSelected = '🔴';
+  var xmasPlaced = [];
+  var xmasLightsOn = false;
+
+  // dice se un punto (in % dentro l'albero) cade sulla sagoma dell'albero
+  function pointInTree(x, y){
+    var inside = false;
+    var p = XMAS_TREE_POLY;
+    for(var i = 0, j = p.length - 1; i < p.length; j = i++){
+      var xi = p[i][0], yi = p[i][1], xj = p[j][0], yj = p[j][1];
+      var hit = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
+      if(hit){ inside = !inside; }
+    }
+    return inside;
+  }
+
+  function buildXmasPalette(){
+    var wrap = document.getElementById('xmas-palette');
+    wrap.innerHTML = '';
+    xmasItems.forEach(function(emoji){
+      var btn = document.createElement('button');
+      btn.className = 'xmas-item' + (emoji === xmasSelected ? ' active' : '');
+      btn.textContent = emoji;
+      btn.onclick = function(){
+        xmasSelected = emoji;
+        wrap.querySelectorAll('.xmas-item').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+      };
+      wrap.appendChild(btn);
+    });
+    setXmasMessage('选一个装饰，点一下圣诞树 🎄');
+  }
+
+  function setXmasMessage(text){
+    document.getElementById('xmas-message').textContent = text;
+  }
+
+  function placeXmasOrnament(xPercent, yPercent){
+    if(!pointInTree(xPercent, yPercent)){
+      setXmasMessage('要挂在树上哦 🎄');
+      return false;
+    }
+    var el = document.createElement('span');
+    el.className = 'xmas-ornament';
+    el.textContent = xmasSelected;
+    el.style.left = xPercent + '%';
+    el.style.top = yPercent + '%';
+    document.getElementById('xmas-ornaments').appendChild(el);
+    xmasPlaced.push(el);
+    setXmasMessage('已经挂了 ' + xmasPlaced.length + ' 个装饰 ✨');
+    return true;
+  }
+
+  function xmasTreeClick(event){
+    var rect = document.getElementById('xmas-tree').getBoundingClientRect();
+    if(!rect.width || !rect.height) return;
+    placeXmasOrnament(((event.clientX - rect.left) / rect.width) * 100,
+                      ((event.clientY - rect.top) / rect.height) * 100);
+  }
+
+  function undoXmasOrnament(){
+    var el = xmasPlaced.pop();
+    if(el){ el.remove(); }
+    setXmasMessage(xmasPlaced.length ? ('已经挂了 ' + xmasPlaced.length + ' 个装饰 ✨') : '选一个装饰，点一下圣诞树 🎄');
+  }
+
+  function clearXmasOrnaments(){
+    xmasPlaced.forEach(function(el){ el.remove(); });
+    xmasPlaced = [];
+    setXmasMessage('选一个装饰，点一下圣诞树 🎄');
+  }
+
+  function toggleXmasLights(){
+    var layer = document.getElementById('xmas-ornaments');
+    var area = document.getElementById('xmas-tree-area');
+    xmasLightsOn = !xmasLightsOn;
+    area.classList.toggle('lights-on', xmasLightsOn);
+    document.getElementById('xmas-lights-btn').textContent = xmasLightsOn ? '💡 关灯' : '💡 亮灯';
+    layer.querySelectorAll('.xmas-tree-bulb').forEach(function(b){ b.remove(); });
+    if(!xmasLightsOn) return;
+
+    var colors = ['#FF3B3B', '#FFD23F', '#3BD16F', '#3B9CFF', '#FF7ACD'];
+    var made = 0, tries = 0;
+    while(made < 26 && tries < 600){
+      tries++;
+      var x = 6 + Math.random() * 88;
+      var y = 4 + Math.random() * 92;
+      if(!pointInTree(x, y)) continue;
+      var bulb = document.createElement('span');
+      bulb.className = 'xmas-tree-bulb';
+      bulb.style.left = x + '%';
+      bulb.style.top = y + '%';
+      bulb.style.setProperty('--c', colors[made % colors.length]);
+      bulb.style.animationDelay = (Math.random() * 1.4) + 's';
+      layer.appendChild(bulb);
+      made++;
+    }
+  }
+
+  function finishXmasTree(){
+    setXmasMessage('好漂亮的圣诞树！圣诞快乐 🎄✨💗');
+    var area = document.getElementById('xmas-tree-wrap');
+    var pieces = ['🎉','✨','🎄','💗','⭐','🎁'];
+    for(var i = 0; i < 14; i++){
+      var el = document.createElement('span');
+      el.className = 'kiss-click-heart';
+      el.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+      el.style.left = '50%';
+      el.style.top = '45%';
+      var angle = Math.random() * 360;
+      var dist = 60 + Math.random() * 70;
+      el.style.setProperty('--dx', (Math.cos(angle * Math.PI / 180) * dist) + 'px');
+      el.style.setProperty('--dy', (Math.sin(angle * Math.PI / 180) * dist) + 'px');
+      area.appendChild(el);
+      (function(x){ setTimeout(function(){ x.remove(); }, 900); })(el);
+    }
+  }
+
+  buildXmasLights();
+  buildXmasPalette();
+  checkChristmas();
+  setInterval(checkChristmas, 30000);
+  updateXmasCountdown();
+  setInterval(updateXmasCountdown, 1000);
+
+  // =========================================================
   // OROLOGIO: Italia e Cina in tempo reale
   // =========================================================
   function updateClocks(){
@@ -3203,7 +3860,7 @@
   function showGame(name){
     // se esci dal gioco dei cuori mentre sta girando, lo fermo e lo azzero
     if(name !== 'catch' && catchRunning){ resetCatchGame(); }
-    ['ttt','memory','nim','draw','catch'].forEach(function(g){
+    ['ttt','memory','nim','draw','catch','xmas'].forEach(function(g){
       document.getElementById('panel-'+g).classList.toggle('active', g === name);
       document.getElementById('tab-'+g).classList.toggle('active', g === name);
     });
