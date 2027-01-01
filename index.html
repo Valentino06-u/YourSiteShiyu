@@ -1784,6 +1784,377 @@
     margin-top: 1.1rem;
   }
 
+  /* =====================================================================
+     CAPODANNO (31 dicembre - 1 gennaio): tema festivo blu notte + oro
+     ===================================================================== */
+  body.newyear-mode{
+    --pink: #FFE9A8;
+    --pink-deep: #B8860B;
+    --lavender: #D7DCFF;
+    --butter: #FFF1B8;
+    --mint: #CFE3FF;
+  }
+  .ny-only{ display:none; }
+  body.newyear-mode .ny-only{ display:inline-block; }
+  .game-tab.ny-tab{ display:none; }
+  body.newyear-mode .game-tab.ny-tab{ display:inline-block; }
+
+  body.newyear-mode .hero{
+    background:
+      radial-gradient(circle at 18% 22%, rgba(255,215,0,.28) 0%, transparent 32%),
+      radial-gradient(circle at 82% 18%, rgba(160,180,255,.25) 0%, transparent 34%),
+      radial-gradient(circle at 50% 95%, rgba(255,160,220,.22) 0%, transparent 40%),
+      linear-gradient(160deg, #0B1030 0%, #1B1F5E 55%, #2A1B5E 100%);
+  }
+  body.newyear-mode .hero h1,
+  body.newyear-mode .hero .eyebrow,
+  body.newyear-mode .hero .sub,
+  body.newyear-mode .hero .scroll-hint{ color: #FFF3C4; }
+  body.newyear-mode .hero h1{ text-shadow: 0 4px 0 rgba(255,215,0,.25); }
+  body.newyear-mode .hero h1::before{ content:'🎆 '; }
+  body.newyear-mode .hero h1::after{ content:' 🥂'; }
+  body.newyear-mode .section-kicker::before{ content:'✦ '; }
+  body.newyear-mode .section-kicker::after{ content:' ✦'; }
+
+  /* le luci in alto diventano oro e argento */
+  body.newyear-mode .xmas-lights{ display:flex; }
+  body.newyear-mode .xmas-bulb{ --c: #FFD23F !important; }
+  body.newyear-mode .xmas-bulb:nth-child(3n){ --c: #EAF0FF !important; }
+  body.newyear-mode .xmas-bulb:nth-child(5n){ --c: #FF9FD0 !important; }
+
+  /* fuochi d'artificio a tutto schermo + numeri dell'ultimo conto alla rovescia */
+  #ny-fw-canvas{
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 660;
+  }
+  .ny-overlay{
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 680;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5,8,30,.72);
+    pointer-events: none;
+    text-align: center;
+  }
+  .ny-overlay.show{ display:flex; }
+  .ny-overlay-num{
+    font-family: 'Baloo 2';
+    font-weight: 800;
+    font-size: clamp(6rem, 30vw, 14rem);
+    line-height: 1;
+    color: #FFD23F;
+    text-shadow: 0 0 30px rgba(255,210,63,.8);
+    animation: ny-num-pop 1s ease-out;
+  }
+  @keyframes ny-num-pop{
+    0%{ transform: scale(.4); opacity: 0; }
+    25%{ transform: scale(1.15); opacity: 1; }
+    100%{ transform: scale(1); opacity: 1; }
+  }
+  .ny-overlay-text{
+    font-family: 'ZCOOL KuaiLe', 'Baloo 2', cursive;
+    font-size: clamp(2rem, 8vw, 4rem);
+    color: #FFF3C4;
+    text-shadow: 0 0 20px rgba(255,210,63,.7);
+    margin-top: 1rem;
+    padding: 0 1rem;
+  }
+
+  /* countdown di Capodanno */
+  .ny-box{
+    position: relative;
+    padding: 2.4rem 1.5rem 2.2rem;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(160deg, #0B1030 0%, #1B1F5E 100%);
+    border-color: #FFD23F;
+    box-shadow: 0 10px 0 rgba(255,210,63,.35);
+  }
+  .ny-box .count-cell{
+    background: linear-gradient(135deg, #FFF1B8, #FFD23F);
+    border-color: #7A5A00;
+  }
+  .ny-box .count-cell .num{ color: #5B3A00; }
+  .ny-box .count-cell .label{ color: #6B5A2A; }
+  .ny-milestone{
+    font-family: 'Baloo 2';
+    font-weight: 700;
+    color: #FFF3C4;
+    margin-top: 1.4rem;
+    line-height: 1.8;
+    min-height: 3.4rem;
+  }
+
+  /* scheda di Capodanno (dopo la mezzanotte) */
+  .ny-card-box{
+    position: relative;
+    overflow: hidden;
+    padding: 2.6rem 1.8rem 2.8rem;
+    text-align: center;
+    background: linear-gradient(160deg, #0B1030 0%, #1B1F5E 55%, #2A1B5E 100%);
+    border-color: #FFD23F;
+    box-shadow: 0 10px 0 rgba(255,210,63,.35);
+  }
+  .ny-card-big{ font-size: 2.6rem; letter-spacing: .4rem; margin-bottom: .8rem; }
+  .ny-card-text{
+    font-family: 'Baloo 2';
+    font-weight: 600;
+    color: #FFF3C4;
+    line-height: 2.05;
+    font-size: 1.05rem;
+    white-space: pre-line;
+    text-align: left;
+    max-width: 34rem;
+    margin: 0 auto;
+  }
+
+  /* gioco: fuochi d'artificio */
+  .fw-area{
+    max-width: 340px;
+    margin: 0 auto;
+    border-radius: 20px;
+    border: 3px solid var(--plum);
+    background: linear-gradient(180deg, #0B1030 0%, #2A1B5E 100%);
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+  .fw-area canvas{
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: crosshair;
+  }
+
+  /* gioco: lanterne dei desideri */
+  .wish-sky{
+    position: relative;
+    max-width: 340px;
+    height: 230px;
+    margin: 0 auto 1rem;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 3px solid var(--plum);
+    background: linear-gradient(180deg, #0B1030 0%, #3A2A7A 100%);
+  }
+  .lantern{
+    position: absolute;
+    bottom: -70px;
+    width: 96px;
+    margin-left: -48px;
+    text-align: center;
+    animation: lantern-rise 7s ease-in forwards;
+  }
+  .lantern-emoji{ font-size: 2.6rem; line-height: 1; filter: drop-shadow(0 0 10px #FFB84D); }
+  .lantern-text{
+    font-family: 'Baloo 2';
+    font-weight: 700;
+    font-size: .8rem;
+    color: #FFF3C4;
+    line-height: 1.3;
+    margin-top: .2rem;
+    word-break: break-word;
+  }
+  @keyframes lantern-rise{
+    0%{ transform: translateY(0); opacity: 0; }
+    12%{ opacity: 1; }
+    80%{ opacity: 1; }
+    100%{ transform: translateY(-330px); opacity: 0; }
+  }
+  .wish-row{
+    display: flex;
+    gap: .6rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .wish-row input{
+    flex: 1 1 200px;
+    max-width: 280px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    padding: .6rem 1rem;
+    border: 3px solid var(--plum);
+    border-radius: 999px;
+    color: var(--plum);
+    background: white;
+  }
+  .wish-row .game-reset{ margin-top: 0; }
+  .wish-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    justify-content: center;
+    margin-top: 1.1rem;
+  }
+  .wish-chip{
+    font-family: 'Baloo 2';
+    font-weight: 700;
+    font-size: .88rem;
+    color: var(--plum);
+    background: var(--butter);
+    border: 2px solid var(--plum);
+    border-radius: 999px;
+    padding: .3rem .4rem .3rem .8rem;
+  }
+  .wish-x{
+    border: none;
+    background: transparent;
+    color: var(--plum-soft);
+    font-weight: 800;
+    cursor: pointer;
+    margin-left: .3rem;
+    padding: 0 .3rem;
+  }
+
+  /* gioco: buste rosse con i buoni */
+  .coupon-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .8rem;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .coupon-env{
+    aspect-ratio: 3 / 4;
+    border: 3px solid #7A0F0F;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #E0263A 0%, #A5121F 100%);
+    color: #FFE9A8;
+    font-size: 2.2rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    padding: .3rem;
+    box-shadow: 0 6px 0 rgba(122,15,15,.35);
+    transition: transform .2s ease;
+  }
+  .coupon-env:hover{ transform: translateY(-3px); }
+  .coupon-env.opened{
+    background: linear-gradient(160deg, #FFF8E0 0%, #FFE9A8 100%);
+    color: var(--plum);
+    border-color: var(--plum);
+    cursor: default;
+    animation: coupon-open .5s ease-out;
+  }
+  .coupon-env.opened:hover{ transform: none; }
+  .coupon-emoji{ font-size: 2rem; line-height: 1; }
+  .coupon-text{
+    font-family: 'Baloo 2';
+    font-weight: 800;
+    font-size: .8rem;
+    line-height: 1.25;
+    text-align: center;
+  }
+  @keyframes coupon-open{
+    0%{ transform: scale(.7) rotate(-6deg); }
+    60%{ transform: scale(1.12) rotate(3deg); }
+    100%{ transform: scale(1) rotate(0); }
+  }
+
+  /* =====================================================================
+     MENU DELLE FESTIVITA'
+     ===================================================================== */
+  .holiday-btn{ background: var(--butter); }
+  .holiday-modal{
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    background: rgba(74,37,69,.86);
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+    overflow: auto;
+  }
+  .holiday-modal.open{ display:flex; }
+  .holiday-box{
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    max-height: 92vh;
+    overflow: auto;
+    padding: 2.2rem 1.2rem 1.6rem;
+    text-align: center;
+  }
+  .holiday-title{
+    font-family: 'Baloo 2';
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 0 0 .3rem;
+  }
+  .holiday-sub{
+    color: var(--plum-soft);
+    font-size: .95rem;
+    margin: 0 0 1.2rem;
+  }
+  .holiday-list{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .7rem;
+  }
+  .holiday-item{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .2rem;
+    padding: .9rem .5rem .8rem;
+    border: 3px solid var(--plum);
+    border-radius: 18px;
+    background: white;
+    color: var(--plum);
+    font-family: 'Baloo 2';
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .holiday-item .h-emoji{ font-size: 2.1rem; line-height: 1.1; }
+  .holiday-item .h-name{ font-size: 1.05rem; }
+  .holiday-item .h-note{
+    font-size: .72rem;
+    font-weight: 600;
+    color: var(--plum-soft);
+    white-space: pre-line;
+    line-height: 1.4;
+  }
+  .holiday-item.active{
+    background: var(--pink);
+    box-shadow: 0 0 0 3px white, 0 0 0 6px var(--plum);
+  }
+  .holiday-item.locked{
+    cursor: not-allowed;
+    background: #E9E4EC;
+    filter: grayscale(1);
+    opacity: .55;
+  }
+  .holiday-item.locked::after{
+    content: '🔒';
+    position: absolute;
+    top: 6px;
+    right: 9px;
+    font-size: 1.1rem;
+  }
+  .holiday-more{
+    margin: 1.1rem 0 0;
+    font-family: 'Baloo 2';
+    font-weight: 700;
+    color: var(--plum-soft);
+  }
+  .holiday-msg{
+    min-height: 1.7rem;
+    margin-top: .6rem;
+    font-family: 'Baloo 2';
+    font-weight: 700;
+    color: var(--pink-deep);
+  }
+
   footer{
     text-align:center;
     padding: 3rem 1.5rem 4rem;
@@ -1798,6 +2169,25 @@
 <div class="site-confetti-container" id="site-confetti-container"></div>
 <div class="apology-container" id="apology-container"></div>
 <div class="xmas-lights" id="xmas-lights"></div>
+<canvas id="ny-fw-canvas"></canvas>
+<div class="ny-overlay" id="ny-overlay">
+  <div class="ny-overlay-num" id="ny-overlay-num"></div>
+  <div class="ny-overlay-text" id="ny-overlay-text"></div>
+</div>
+
+<!-- ============================================================
+     MENU DELLE FESTIVITA' (pulsante "节日" in prima pagina)
+============================================================ -->
+<div class="holiday-modal" id="holiday-modal" onclick="closeHolidayMenu()">
+  <div class="holiday-box card" onclick="event.stopPropagation()">
+    <button class="lightbox-close" onclick="closeHolidayMenu()">✕</button>
+    <h3 class="holiday-title">节日 🎉</h3>
+    <p class="holiday-sub">选一个节日，重温它的主题和游戏 ✨</p>
+    <div class="holiday-list" id="holiday-list"></div>
+    <p class="holiday-more">更多节日 Coming soon… 🔒</p>
+    <div class="holiday-msg" id="holiday-msg"></div>
+  </div>
+</div>
 
 <div class="hero">
   <span class="sticker" style="top:12%; left:10%; animation-delay:0s;">✨</span>
@@ -1817,6 +2207,13 @@
   <span class="sticker xmas-only" style="top:50%; left:2%; animation-delay:1.7s;">🎄</span>
   <span class="sticker xmas-only" style="top:56%; right:3%; animation-delay:2.6s;">🔔</span>
   <span class="sticker xmas-only" style="top:22%; right:44%; animation-delay:.2s;">❄️</span>
+  <span class="sticker ny-only" style="top:9%; right:30%; animation-delay:.4s;">🎆</span>
+  <span class="sticker ny-only" style="top:27%; left:21%; animation-delay:1.3s;">🥂</span>
+  <span class="sticker ny-only" style="bottom:27%; right:22%; animation-delay:2.2s;">🎇</span>
+  <span class="sticker ny-only" style="bottom:9%; left:36%; animation-delay:.9s;">🍾</span>
+  <span class="sticker ny-only" style="top:50%; left:2%; animation-delay:1.7s;">🎊</span>
+  <span class="sticker ny-only" style="top:56%; right:3%; animation-delay:2.6s;">✨</span>
+  <span class="sticker ny-only" style="top:22%; right:44%; animation-delay:.2s;">⭐</span>
 
   <div class="eyebrow">網路的一個小角落</div>
   <div class="valentine-banner" id="valentine-banner"></div>
@@ -1848,8 +2245,90 @@
     <button class="theme-btn" id="theme-btn-gatto" onclick="setTheme('gatto')">
       <span class="theme-dot" style="background:#2B2630;"></span>黑貓🐈‍⬛
     </button>
+    <button class="theme-btn holiday-btn" id="holiday-btn" onclick="openHolidayMenu()">🎊 节日</button>
   </div>
 </div>
+
+<!-- ============================================================
+     CAPODANNO - SCHEDA DEL 1 GENNAIO (compare dopo la mezzanotte)
+============================================================ -->
+<section id="ny-card" class="temp-message-section">
+  <span class="sticker" style="top:5%; left:8%; animation-delay:.3s;">🎆</span>
+  <span class="sticker" style="top:9%; right:9%; animation-delay:1.6s;">🥂</span>
+  <span class="sticker" style="bottom:7%; left:9%; animation-delay:2.1s;">🎇</span>
+  <span class="sticker" style="bottom:10%; right:8%; animation-delay:1s;">🖤</span>
+
+  <div class="section-kicker">新年快乐</div>
+  <h2 class="section-title">2027，我们的新一年 🎆</h2>
+
+  <div class="card ny-card-box">
+    <div class="ny-card-big">🎆🥂🎇</div>
+    <p class="ny-card-text">亲爱的诗雨，
+
+新年快乐！🎆
+2027 年的第一天，我想把第一句话，留给你。🥂
+
+回头看看这一年，
+对我来说，2026 年最特别的事情，
+就是遇见了你。
+7月18日，我们认识了；
+8月1日，我们在一起了；
+然后是一百多个日夜，
+还有我们的第一个圣诞节，
+现在，还有我们的第一个新年。🎄🎆
+
+你知道吗？
+这一年里，有很多开心的时刻，
+也有难过的时候，有误会，也有想念，
+可是每一次，我们都还是走回了彼此身边。
+我真的很感谢你，一直没有放弃我，
+也谢谢你，给了我一个这么美好的 2026。🖤
+
+2027 年，我想对你说几个小小的愿望：
+🖤 我想和你一起，拍更多更多的照片，
+    把更多的日子，写进我们的日记里。
+🖤 我想和你一起，去更多的地方，
+    就算只是在街灯下，做一堆傻傻的鬼脸。
+🖤 我想在你难过的时候，陪在你身边，
+    在你怀疑自己的时候，告诉你你有多棒。
+🖤 我想继续努力，变成更好的人，
+    一个配得上你的好男孩。
+🖤 我想和你一起，过两百天、三百天、一周年，
+    还有很多很多个纪念日。
+🖤 我想，下一次，和你一起，
+    认认真真地看一次日食。🌒
+
+愿你的 2027：
+有很多很多的笑容，
+有顺利的学业，
+有被好好爱着的每一天，
+还有一个，永远站在你这边的我。
+
+新年快乐，我的小猫咪。🐈‍⬛
+新的一年，也请多多指教。💋
+
+永远爱你的，
+你的小猫咪 🐈‍⬛🖤</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     CAPODANNO - COUNTDOWN A MEZZANOTTE (si vede dal 20 dicembre fino a fine 1 gennaio)
+============================================================ -->
+<section id="ny-countdown" class="temp-message-section">
+  <span class="sticker" style="top:6%; left:8%; animation-delay:.3s;">✨</span>
+  <span class="sticker" style="top:10%; right:9%; animation-delay:1.5s;">🥂</span>
+  <span class="sticker" style="bottom:8%; left:10%; animation-delay:2.2s;">🎆</span>
+  <span class="sticker" style="bottom:11%; right:9%; animation-delay:1s;">🎇</span>
+
+  <div class="section-kicker">迎接新年</div>
+  <h2 class="section-title" id="ny-title">距离 2027 还有 🎆</h2>
+
+  <div class="card ny-box">
+    <div class="countdown-grid" id="ny-countdown-grid"></div>
+    <div class="ny-milestone" id="ny-milestone"></div>
+  </div>
+</section>
 
 <!-- ============================================================
      MESSAGGIO TEMPORANEO: in bocca al lupo per l'esame
@@ -2510,6 +2989,9 @@
     <button class="game-tab" onclick="showGame('draw')" id="tab-draw">🎨 畫畫</button>
     <button class="game-tab" onclick="showGame('catch')" id="tab-catch">💗 接愛心</button>
     <button class="game-tab xmas-tab" onclick="showGame('xmas')" id="tab-xmas">🎄 圣诞树</button>
+    <button class="game-tab ny-tab" onclick="showGame('fw')" id="tab-fw">🎆 烟花</button>
+    <button class="game-tab ny-tab" onclick="showGame('wish')" id="tab-wish">🏮 愿望</button>
+    <button class="game-tab ny-tab" onclick="showGame('coupon')" id="tab-coupon">🧧 红包</button>
   </div>
 
   <!-- Tris -->
@@ -2601,6 +3083,39 @@
     </div>
     <div class="game-message" id="xmas-message"></div>
     <button class="game-reset" onclick="finishXmasTree()">🎉 完成!</button>
+  </div>
+
+  <!-- Capodanno: fuochi d'artificio -->
+  <div class="game-panel card game-box" id="panel-fw">
+    <div class="catch-stats">
+      <span id="fw-count">烟花: 0</span>
+      <span>目标: 27 🎆</span>
+    </div>
+    <div class="fw-area">
+      <canvas id="fw-canvas" width="340" height="380"></canvas>
+    </div>
+    <div class="game-message" id="fw-message"></div>
+    <button class="game-reset" onclick="resetFwGame()">重新开始</button>
+  </div>
+
+  <!-- Capodanno: lanterne dei desideri -->
+  <div class="game-panel card game-box" id="panel-wish">
+    <p class="section-sub" style="margin-bottom:.9rem;">写下你的 2027 愿望，放飞一盏灯笼 🏮</p>
+    <div class="wish-sky" id="wish-sky"></div>
+    <div class="wish-row">
+      <input type="text" id="wish-input" maxlength="30" placeholder="写下你的愿望…" autocomplete="off">
+      <button class="game-reset" onclick="releaseWish()">🏮 放飞</button>
+    </div>
+    <div class="game-message" id="wish-message"></div>
+    <div class="wish-list" id="wish-list"></div>
+  </div>
+
+  <!-- Capodanno: buste rosse con i buoni -->
+  <div class="game-panel card game-box" id="panel-coupon">
+    <p class="section-sub" style="margin-bottom:.9rem;">选一个红包，打开看看里面是什么 🧧</p>
+    <div class="coupon-grid" id="coupon-grid"></div>
+    <div class="game-message" id="coupon-message"></div>
+    <button class="game-reset" onclick="resetCoupons()">🔄 重新洗牌</button>
   </div>
 </section>
 
@@ -2814,6 +3329,42 @@
   ];
 
   // =========================================================
+  // CAPODANNO: configurazione (31 dicembre e 1 gennaio)
+  // Tema festivo + giochi + countdown a mezzanotte. Ha la precedenza sul tema di Natale.
+  // ---- Per vederlo SUBITO in anteprima: metti NEWYEAR_PREVIEW = true (poi rimettilo false!) ----
+  // ---- Per allungare o accorciare i giorni: cambia NEWYEAR_START / NEWYEAR_END ----
+  // (definite qui, PRIMA di updateDayNightMode e setTheme, che le usano subito)
+  // =========================================================
+  var NEWYEAR_PREVIEW = false;
+  var NEWYEAR_START = new Date(2026, 11, 31, 0, 0, 0);            // 31 dicembre 2026, 00:00
+  var NEWYEAR_END = new Date(2027, 0, 2, 0, 0, 0);                // 2 gennaio 2027, 00:00
+  var NEWYEAR_MIDNIGHT = new Date(2027, 0, 1, 0, 0, 0);           // l'istante in cui arriva il 2027
+  var NEWYEAR_COUNTDOWN_FROM = new Date(2026, 11, 20, 0, 0, 0);   // da quando si vede il countdown
+
+  function isNewYearNow(){
+    if(NEWYEAR_PREVIEW) return true;
+    var n = new Date();
+    return n >= NEWYEAR_START && n < NEWYEAR_END;
+  }
+
+  function applyNewYearClass(){
+    document.body.classList.toggle('newyear-mode', isNewYearNow());
+  }
+
+  // Messaggio di buongiorno / buonanotte nei giorni di Capodanno
+  function getNewYearBanner(isNight){
+    var afterMidnight = (new Date() >= NEWYEAR_MIDNIGHT);
+    if(!afterMidnight){
+      return isNight
+        ? '今晚，我想和你一起迎接 2027 🥂🌙💗'
+        : '2026 的最后一天！今天我想和你一起迎接新年 🎆🖤';
+    }
+    return isNight
+      ? '新年快乐，晚安！2027 的第一个晚安，送给你 🌙🥂🖤'
+      : '新年快乐！2027 的第一个早安，给我最爱的你 🎆☀️💗';
+  }
+
+  // =========================================================
   // NATALE: configurazione (le cose di Natale si accendono il 25 dicembre)
   // ---- Per vederle SUBITO in anteprima: metti CHRISTMAS_PREVIEW = true (poi rimettilo false) ----
   // ---- Per farle durare piu' giorni: cambia CHRISTMAS_LAST_DAY (es. 31) ----
@@ -2823,10 +3374,22 @@
   var CHRISTMAS_FIRST_DAY = 25;
   var CHRISTMAS_LAST_DAY = 25;
 
-  function isChristmasNow(){
-    if(CHRISTMAS_PREVIEW) return true;
+  // ---- MENU FESTIVITA': tema scelto a mano dal menu (vale solo per questa visita) ----
+  var manualHoliday = null;
+  try{ manualHoliday = sessionStorage.getItem('shiyuHolidayView') || null; }catch(e){}
+  if(manualHoliday !== 'christmas'){ manualHoliday = null; }   // per ora si puo' accendere solo il Natale
+
+  // vero se OGGI e' davvero un giorno di Natale (conta solo la data)
+  function isChristmasDate(){
     var n = new Date();
     return n.getMonth() === 11 && n.getDate() >= CHRISTMAS_FIRST_DAY && n.getDate() <= CHRISTMAS_LAST_DAY;
+  }
+
+  function isChristmasNow(){
+    if(isNewYearNow()) return false;   // a Capodanno il tema di Natale lascia il posto a quello festivo
+    if(manualHoliday === 'christmas') return true;   // acceso a mano dal menu delle festivita'
+    if(CHRISTMAS_PREVIEW) return true;
+    return isChristmasDate();
   }
 
   function applyChristmasClass(){
@@ -2852,7 +3415,9 @@
     document.body.classList.toggle('night-mode', isNight);
 
     var banner = document.getElementById('daynight-banner');
-    if(isChristmasNow()){
+    if(isNewYearNow()){
+      banner.textContent = getNewYearBanner(isNight);
+    } else if(isChristmasNow()){
       banner.textContent = getChristmasBanner(isNight);
     } else {
       var daysSinceAnchor = Math.floor((wallClockMs(now) - wallClockMs(messageAnchorDate)) / 86400000);
@@ -2874,6 +3439,7 @@
     try{ localStorage.setItem('shiyuSiteTheme', name); }catch(e){}
     updateDayNightMode();
     applyChristmasClass();
+    applyNewYearClass();
   }
 
   (function initTheme(){
@@ -3759,6 +4325,597 @@
   setInterval(updateXmasCountdown, 1000);
 
   // =========================================================
+  // CAPODANNO: countdown a mezzanotte con messaggi, spettacolo di fuochi, tre giochi
+  // (tutte le variabili sono definite PRIMA delle chiamate che stanno in fondo al blocco)
+  // =========================================================
+  var nyConfettiLaunched = false;
+  var nyMidnightShown = false;
+  var nyShowTimer = null;
+  var nyShowEndTimer = null;
+  var nyOverlayTimer = null;
+  var nyLastOverlayNum = null;
+  var nyFwCanvas = document.getElementById('ny-fw-canvas');
+  var nyFw = null;
+  var fwGame = null;
+  var fwCount = 0;
+  var FW_GOAL = 27;
+  var nyWishes = [];
+  var nyCouponsOpened = 0;
+
+  // I messaggi del conto alla rovescia: cambiano man mano che il tempo si accorcia
+  // (sec = secondi che mancano alla mezzanotte; vale il primo messaggio la cui soglia non e' ancora superata)
+  var nyMilestones = [
+    { sec: 10,     text: '10…9…8… 准备好了吗？🎆' },
+    { sec: 60,     text: '最后一分钟了！我在这里，和你一起数 🥂💗' },
+    { sec: 300,    text: '不到 5 分钟了！快去许一个愿望 🌟（游戏里有愿望灯笼哦 🏮）' },
+    { sec: 600,    text: '不到 10 分钟了，我的心跳得好快 💓' },
+    { sec: 1800,   text: '不到 30 分钟了，把今年所有的开心都带去明年 🎁' },
+    { sec: 3600,   text: '还有不到一个小时！准备好许愿了吗？🌠' },
+    { sec: 10800,  text: '不到 3 个小时了，今晚我想牵着你的手，一起数倒数 🤝' },
+    { sec: 21600,  text: '不到 6 个小时了，今天我会一直想着你 🖤' },
+    { sec: 43200,  text: '不到 12 个小时了，谢谢你陪我走过这一整年 🥹💗' },
+    { sec: 86400,  text: '只剩不到一天了！今年我们一起经历了好多好多 💫' },
+    { sec: 259200, text: '只剩几天了，今年我最大的幸运，就是遇见你 🍀💗' },
+    { sec: 604800, text: '2026 就要说再见了，我想和你一起好好告别 🥂' }
+  ];
+  var nyDefaultMilestone = '新年快到了，我想和你一起迎接 2027 🎆🖤';
+
+  function getMilestoneMessage(seconds){
+    for(var i = 0; i < nyMilestones.length; i++){
+      if(seconds <= nyMilestones[i].sec){ return nyMilestones[i].text; }
+    }
+    return nyDefaultMilestone;
+  }
+
+  // Buoni del gioco "红包": se vuoi cambiarli, cambia le coppie [emoji, testo]
+  var newYearCoupons = [
+    ['🫂', '超大拥抱券'],
+    ['💋', '亲亲券'],
+    ['🎬', '电影之夜券'],
+    ['🍽️', '请你吃饭券'],
+    ['👂', '认真听你说话券'],
+    ['🐈\u200d⬛', '一天做你小猫咪券'],
+    ['🥰', '摸摸头券'],
+    ['🎁', '小惊喜券']
+  ];
+
+  // ---- Motore dei fuochi d'artificio (usato dallo spettacolo e dal gioco) ----
+  function createFireworks(canvas){
+    var ctx = canvas.getContext('2d');
+    var rockets = [];
+    var sparks = [];
+    var running = false;
+    var hold = false;
+    var lastT = 0;
+    var colors = ['#FFD23F', '#FF5DA2', '#4D96FF', '#6BCB77', '#FF8A5B', '#C77DFF', '#FFFFFF', '#FF3B3B'];
+
+    function pick(){ return colors[Math.floor(Math.random() * colors.length)]; }
+
+    function clear(){ ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+    function burst(x, y, color){
+      var main = color || pick();
+      var n = 42 + Math.floor(Math.random() * 18);
+      for(var i = 0; i < n; i++){
+        var a = Math.random() * Math.PI * 2;
+        var sp = 40 + Math.random() * 150;
+        sparks.push({
+          x: x, y: y,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          life: 1, decay: 0.55 + Math.random() * 0.6,
+          size: 1.6 + Math.random() * 2,
+          color: Math.random() < 0.2 ? '#FFFFFF' : main
+        });
+      }
+      start();
+    }
+
+    function launch(x, targetY, color){
+      rockets.push({ x: x, y: canvas.height, ty: targetY, vy: -(260 + Math.random() * 120), color: color || pick() });
+      start();
+    }
+
+    function step(dt){
+      var w = canvas.width, h = canvas.height;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+
+      for(var i = rockets.length - 1; i >= 0; i--){
+        var r = rockets[i];
+        r.y += r.vy * dt;
+        ctx.fillStyle = r.color;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        if(r.y <= r.ty){
+          burst(r.x, r.y, r.color);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for(var j = sparks.length - 1; j >= 0; j--){
+        var s = sparks[j];
+        s.vy += 90 * dt;
+        s.vx *= (1 - 0.6 * dt);
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.life -= s.decay * dt;
+        if(s.life <= 0){ sparks.splice(j, 1); continue; }
+        ctx.globalAlpha = Math.max(0, s.life);
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size * (0.5 + s.life * 0.5), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    function loop(t){
+      if(!running) return;
+      var dt = Math.min(0.05, ((t - lastT) / 1000) || 0.016);
+      lastT = t;
+      step(dt);
+      if(!rockets.length && !sparks.length && !hold){
+        running = false;
+        clear();
+        return;
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function start(){
+      if(running) return;
+      running = true;
+      lastT = (typeof performance !== 'undefined') ? performance.now() : 0;
+      requestAnimationFrame(loop);
+    }
+
+    return {
+      launch: launch,
+      burst: burst,
+      step: step,
+      clear: clear,
+      start: start,
+      setHold: function(v){ hold = !!v; if(hold){ start(); } },
+      rocketCount: function(){ return rockets.length; },
+      sparkCount: function(){ return sparks.length; }
+    };
+  }
+
+  function resizeNyCanvas(){
+    nyFwCanvas.width = window.innerWidth || 800;
+    nyFwCanvas.height = window.innerHeight || 600;
+  }
+
+  // ---- Spettacolo di fuochi a tutto schermo ----
+  function startNewYearShow(durationMs){
+    stopNewYearShow();
+    nyFw.setHold(true);
+    function volley(){
+      var n = 1 + Math.floor(Math.random() * 3);
+      for(var i = 0; i < n; i++){
+        nyFw.launch(Math.random() * nyFwCanvas.width, nyFwCanvas.height * (0.12 + Math.random() * 0.45));
+      }
+    }
+    volley();
+    nyShowTimer = setInterval(volley, 450);
+    nyShowEndTimer = setTimeout(stopNewYearShow, durationMs);
+  }
+
+  function stopNewYearShow(){
+    if(nyShowTimer){ clearInterval(nyShowTimer); nyShowTimer = null; }
+    if(nyShowEndTimer){ clearTimeout(nyShowEndTimer); nyShowEndTimer = null; }
+    if(nyFw){ nyFw.setHold(false); }
+  }
+
+  // ---- Numeri giganti a tutto schermo ----
+  function setNyOverlay(numText, msgText){
+    var ov = document.getElementById('ny-overlay');
+    var num = document.getElementById('ny-overlay-num');
+    num.style.animation = 'none';
+    void num.offsetWidth;
+    num.style.animation = '';
+    num.textContent = numText;
+    document.getElementById('ny-overlay-text').textContent = msgText || '';
+    ov.classList.add('show');
+  }
+
+  function hideNyOverlay(){
+    document.getElementById('ny-overlay').classList.remove('show');
+    nyLastOverlayNum = null;
+  }
+
+  function launchNewYearConfetti(strong){
+    var container = document.getElementById('site-confetti-container');
+    var pieces = ['🎆','🎇','✨','🥂','🎊','🎉','⭐','🍾','💫'];
+    var count = strong ? 120 : 60;
+    for(var i = 0; i < count; i++){
+      var span = document.createElement('span');
+      span.className = 'site-confetti-piece ny-piece';
+      span.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+      span.style.left = (Math.random() * 100) + '%';
+      span.style.fontSize = (1 + Math.random() * 1.3) + 'rem';
+      span.style.animationDuration = (5 + Math.random() * 5) + 's';
+      span.style.animationDelay = (Math.random() * 8) + 's';
+      container.appendChild(span);
+    }
+  }
+
+  // Allo scoccare della mezzanotte
+  function showMidnight(){
+    nyLastOverlayNum = null;
+    setNyOverlay('2027', '新年快乐！🎆🥂');
+    startNewYearShow(45000);
+    launchNewYearConfetti(true);
+    if(nyOverlayTimer){ clearTimeout(nyOverlayTimer); }
+    nyOverlayTimer = setTimeout(hideNyOverlay, 8000);
+  }
+
+  // ---- Countdown a mezzanotte (con i messaggi che cambiano) ----
+  function updateNewYearCountdown(){
+    var now = new Date();
+    var remainingMs = NEWYEAR_MIDNIGHT.getTime() - now.getTime();
+    var visible = NEWYEAR_PREVIEW || (now >= NEWYEAR_COUNTDOWN_FROM && now < NEWYEAR_END);
+    document.getElementById('ny-countdown').classList.toggle('show', visible);
+
+    var grid = document.getElementById('ny-countdown-grid');
+    var title = document.getElementById('ny-title');
+    var milestone = document.getElementById('ny-milestone');
+
+    if(remainingMs > 0){
+      var totalSeconds = Math.floor(remainingMs / 1000);
+      var days = Math.floor(totalSeconds / 86400);
+      var hours = Math.floor((totalSeconds % 86400) / 3600);
+      var minutes = Math.floor((totalSeconds % 3600) / 60);
+      var seconds = totalSeconds % 60;
+      grid.style.display = 'flex';
+      title.textContent = '距离 2027 还有 🎆';
+      grid.innerHTML =
+        cell(days, '天') +
+        cell(hours, '小时') +
+        cell(minutes, '分钟') +
+        cell(seconds, '秒');
+      milestone.textContent = getMilestoneMessage(totalSeconds);
+    } else {
+      grid.style.display = 'none';
+      title.textContent = '新年快乐！2027 🎆🥂';
+      milestone.textContent = '2027 来啦！我们的新一年开始了 🖤🐈\u200d⬛🎉';
+    }
+
+    // ultimi 10 secondi: grande numero a tutto schermo
+    if(visible && remainingMs > 0 && remainingMs <= 10000){
+      var n = Math.ceil(remainingMs / 1000);
+      if(nyLastOverlayNum !== n){
+        nyLastOverlayNum = n;
+        setNyOverlay(String(n), '');
+      }
+    } else if(visible && remainingMs <= 0 && remainingMs > -180000 && !nyMidnightShown){
+      // e' appena scoccata la mezzanotte e la pagina e' aperta
+      nyMidnightShown = true;
+      showMidnight();
+    } else if(remainingMs <= -180000 && !nyMidnightShown && isNewYearNow()){
+      // ha aperto la pagina il 1 gennaio: piccolo spettacolo di benvenuto
+      nyMidnightShown = true;
+      startNewYearShow(12000);
+    }
+  }
+
+  // ---- Accende / spegne il tema di Capodanno ----
+  function checkNewYear(){
+    var active = isNewYearNow();
+    applyNewYearClass();
+    applyChristmasClass();   // a Capodanno il Natale lascia il posto
+    var afterMidnight = (new Date() >= NEWYEAR_MIDNIGHT);
+    document.getElementById('ny-card').classList.toggle('show', active && afterMidnight);
+
+    // il countdown di Natale si vede solo dall'1 al 25 dicembre
+    var n = new Date();
+    var showXmasCountdown = CHRISTMAS_PREVIEW || (n.getMonth() === 11 && n.getDate() <= 25);
+    document.getElementById('xmas-countdown').style.display = showXmasCountdown ? '' : 'none';
+
+    if(active){
+      if(!nyConfettiLaunched){
+        nyConfettiLaunched = true;
+        launchNewYearConfetti(false);
+      }
+    } else {
+      if(nyConfettiLaunched){
+        nyConfettiLaunched = false;
+        document.querySelectorAll('.ny-piece').forEach(function(el){ el.remove(); });
+      }
+      stopNewYearShow();
+      hideNyOverlay();          // se la scritta a tutto schermo e' ancora su, la chiudo
+      nyMidnightShown = false;
+      var opened = ['panel-fw', 'panel-wish', 'panel-coupon'].some(function(id){
+        return document.getElementById(id).classList.contains('active');
+      });
+      if(opened){ showGame('ttt'); }
+    }
+  }
+
+  // ---- Gioco 1: fuochi d'artificio ----
+  function initFwGame(){
+    var canvas = document.getElementById('fw-canvas');
+    fwGame = createFireworks(canvas);
+    canvas.addEventListener('pointerdown', function(e){
+      var rect = canvas.getBoundingClientRect();
+      var sx = rect.width ? canvas.width / rect.width : 1;
+      var sy = rect.height ? canvas.height / rect.height : 1;
+      fwLaunchAt((e.clientX - rect.left) * sx, (e.clientY - rect.top) * sy);
+    });
+    resetFwGame();
+  }
+
+  function fwLaunchAt(x, y){
+    if(!fwGame) return;
+    fwGame.launch(x, y);
+    fwCount++;
+    document.getElementById('fw-count').textContent = '烟花: ' + fwCount;
+    var msg = document.getElementById('fw-message');
+    if(fwCount === FW_GOAL){
+      msg.textContent = '🎉 2027 点亮啦！新年快乐！🎆🥂';
+      for(var i = 0; i < 8; i++){
+        (function(k){
+          setTimeout(function(){ fwGame.burst(30 + Math.random() * 280, 40 + Math.random() * 200); }, k * 220);
+        })(i);
+      }
+    } else if(fwCount < FW_GOAL){
+      msg.textContent = '再放 ' + (FW_GOAL - fwCount) + ' 朵，就能点亮 2027 ✨';
+    }
+  }
+
+  function resetFwGame(){
+    fwCount = 0;
+    if(fwGame){ fwGame.clear(); }
+    document.getElementById('fw-count').textContent = '烟花: 0';
+    document.getElementById('fw-message').textContent = '点一下夜空，放一朵烟花 🎆';
+  }
+
+  // ---- Gioco 2: lanterne dei desideri (i desideri restano salvati sul suo dispositivo) ----
+  function loadWishes(){
+    try{
+      var raw = localStorage.getItem('shiyuWishes2027');
+      nyWishes = raw ? JSON.parse(raw) : [];
+      if(!Array.isArray(nyWishes)){ nyWishes = []; }
+    }catch(e){ nyWishes = []; }
+  }
+
+  function saveWishes(){
+    try{ localStorage.setItem('shiyuWishes2027', JSON.stringify(nyWishes)); }catch(e){}
+  }
+
+  function renderWishes(){
+    var list = document.getElementById('wish-list');
+    list.innerHTML = '';
+    nyWishes.forEach(function(text, i){
+      var chip = document.createElement('span');
+      chip.className = 'wish-chip';
+      chip.textContent = '🏮 ' + text;
+      var x = document.createElement('button');
+      x.className = 'wish-x';
+      x.textContent = '✕';
+      x.onclick = function(){
+        nyWishes.splice(i, 1);
+        saveWishes();
+        renderWishes();
+      };
+      chip.appendChild(x);
+      list.appendChild(chip);
+    });
+  }
+
+  function flyLantern(text){
+    var sky = document.getElementById('wish-sky');
+    var lantern = document.createElement('div');
+    lantern.className = 'lantern';
+    lantern.style.left = (15 + Math.random() * 70) + '%';
+    var emoji = document.createElement('div');
+    emoji.className = 'lantern-emoji';
+    emoji.textContent = '🏮';
+    var label = document.createElement('div');
+    label.className = 'lantern-text';
+    label.textContent = text;
+    lantern.appendChild(emoji);
+    lantern.appendChild(label);
+    sky.appendChild(lantern);
+    setTimeout(function(){ lantern.remove(); }, 7200);
+  }
+
+  function releaseWish(){
+    var input = document.getElementById('wish-input');
+    var msg = document.getElementById('wish-message');
+    var text = input.value.trim();
+    if(!text){ msg.textContent = '先写下一个愿望哦 ✍️'; return; }
+    if(nyWishes.length >= 20){ msg.textContent = '愿望已经满啦（最多 20 个）🏮'; return; }
+    nyWishes.push(text);
+    saveWishes();
+    renderWishes();
+    input.value = '';
+    flyLantern(text);
+    msg.textContent = '愿望飞向天空啦 ✨ 一定会实现的 🖤';
+  }
+
+  // ---- Gioco 3: buste rosse con i buoni ----
+  function resetCoupons(){
+    var grid = document.getElementById('coupon-grid');
+    grid.innerHTML = '';
+    nyCouponsOpened = 0;
+    var pool = shuffle(newYearCoupons.slice()).slice(0, 6);
+    pool.forEach(function(item){
+      var btn = document.createElement('button');
+      btn.className = 'coupon-env';
+      btn.textContent = '🧧';
+      btn.onclick = function(){ openCoupon(btn, item); };
+      grid.appendChild(btn);
+    });
+    document.getElementById('coupon-message').textContent = '点一个红包 🧧';
+  }
+
+  function openCoupon(btn, item){
+    if(btn.classList.contains('opened')) return;
+    btn.classList.add('opened');
+    btn.textContent = '';
+    var e = document.createElement('span');
+    e.className = 'coupon-emoji';
+    e.textContent = item[0];
+    var t = document.createElement('span');
+    t.className = 'coupon-text';
+    t.textContent = item[1];
+    btn.appendChild(e);
+    btn.appendChild(t);
+    nyCouponsOpened++;
+    document.getElementById('coupon-message').textContent = '已经打开 ' + nyCouponsOpened + ' 个红包 🎁（想兑换，直接告诉我 💗）';
+  }
+
+  // ---- Avvio ----
+  resizeNyCanvas();
+  window.addEventListener('resize', resizeNyCanvas);
+  nyFw = createFireworks(nyFwCanvas);
+  initFwGame();
+  loadWishes();
+  renderWishes();
+  document.getElementById('wish-input').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ releaseWish(); }
+  });
+  resetCoupons();
+  checkNewYear();
+  setInterval(checkNewYear, 30000);
+  updateNewYearCountdown();
+  setInterval(updateNewYearCountdown, 250);
+
+  // =========================================================
+  // MENU "FESTIVITA'": rivedere i temi delle feste
+  // Per ora e' sbloccato solo il Natale. Le altre sono scritte ma oscurate con il lucchetto.
+  // ---- Per SBLOCCARE una festa in futuro: metti unlocked: true qui sotto
+  //      (e aggiungi nel codice cosa succede quando si accende, come e' fatto per il Natale) ----
+  // =========================================================
+  var holidayList = [
+    { key: 'christmas', emoji: '🎄', name: '圣诞节', unlocked: true },
+    { key: 'halloween', emoji: '🎃', name: '万圣节', unlocked: false },
+    { key: 'valentine', emoji: '💘', name: '情人节', unlocked: false },
+    { key: 'qixi',      emoji: '🌌', name: '七夕',   unlocked: false },
+    { key: 'newyear',   emoji: '🎆', name: '新年',   unlocked: false, extra: '12月31日自动开启' },
+    { key: 'cny',       emoji: '🧧', name: '春节',   unlocked: false },
+    { key: 'easter',    emoji: '🐰', name: '复活节', unlocked: false },
+    { key: 'midautumn', emoji: '🥮', name: '中秋节', unlocked: false },
+    { key: 'birthday',  emoji: '🎂', name: '生日',   unlocked: false }
+  ];
+  var holidayCloseTimer = null;
+
+  function findHoliday(key){
+    for(var i = 0; i < holidayList.length; i++){
+      if(holidayList[i].key === key){ return holidayList[i]; }
+    }
+    return null;
+  }
+
+  // il Capodanno si sblocca da solo nei suoi giorni; le altre solo se unlocked: true
+  function isHolidayUnlocked(h){
+    return !!h.unlocked || (h.key === 'newyear' && isNewYearNow());
+  }
+
+  function renderHolidayList(){
+    var list = document.getElementById('holiday-list');
+    list.innerHTML = '';
+    holidayList.forEach(function(h){
+      var unlocked = isHolidayUnlocked(h);
+      var active = false;
+      var note = '';
+
+      if(!unlocked){
+        note = 'Coming soon…\n敬请期待' + (h.extra ? '\n' + h.extra : '');
+      } else if(h.key === 'christmas'){
+        if(manualHoliday === 'christmas'){ active = true; note = '已开启 ✓\n点一下关闭'; }
+        else if(isChristmasNow()){ active = true; note = '今天自动开启中 🎄'; }
+        else { note = '点一下开启'; }
+      } else if(h.key === 'newyear'){
+        active = true;
+        note = '正在进行中 🎆';
+      } else {
+        note = '点一下开启';
+      }
+
+      var btn = document.createElement('button');
+      btn.className = 'holiday-item' + (unlocked ? '' : ' locked') + (active ? ' active' : '');
+      var e = document.createElement('span'); e.className = 'h-emoji'; e.textContent = h.emoji;
+      var n = document.createElement('span'); n.className = 'h-name'; n.textContent = h.name;
+      var t = document.createElement('span'); t.className = 'h-note'; t.textContent = note;
+      btn.appendChild(e); btn.appendChild(n); btn.appendChild(t);
+      btn.onclick = function(){ onHolidayClick(h.key, btn); };
+      list.appendChild(btn);
+    });
+  }
+
+  function openHolidayMenu(){
+    if(holidayCloseTimer){ clearTimeout(holidayCloseTimer); holidayCloseTimer = null; }
+    document.getElementById('holiday-msg').textContent = '';
+    renderHolidayList();
+    document.getElementById('holiday-modal').classList.add('open');
+  }
+
+  function closeHolidayMenu(){
+    if(holidayCloseTimer){ clearTimeout(holidayCloseTimer); holidayCloseTimer = null; }
+    document.getElementById('holiday-modal').classList.remove('open');
+  }
+
+  // accende o spegne il tema scelto a mano
+  function setManualHoliday(key){
+    manualHoliday = key;
+    try{
+      if(key){ sessionStorage.setItem('shiyuHolidayView', key); }
+      else { sessionStorage.removeItem('shiyuHolidayView'); }
+    }catch(e){}
+    applyChristmasClass();
+    checkChristmas();        // luci, neve, slitta, scheda e gioco dell'albero
+    updateDayNightMode();    // messaggio di buongiorno/buonanotte
+    document.getElementById('holiday-btn').classList.toggle('active', !!manualHoliday);
+  }
+
+  function onHolidayClick(key, btn){
+    var h = findHoliday(key);
+    var msg = document.getElementById('holiday-msg');
+    if(!h) return;
+
+    if(!isHolidayUnlocked(h)){
+      btn.classList.remove('shake');
+      void btn.offsetWidth;
+      btn.classList.add('shake');
+      msg.textContent = h.name + ' 还没开放哦 🔒 敬请期待';
+      return;
+    }
+
+    if(key === 'newyear'){
+      msg.textContent = '新年主题正在进行中 🎆';
+      return;
+    }
+
+    if(key === 'christmas'){
+      if(manualHoliday === 'christmas'){
+        setManualHoliday(null);
+        msg.textContent = '已恢复正常 ✨';
+        renderHolidayList();
+      } else if(isChristmasDate()){
+        msg.textContent = '今天本来就是圣诞节 🎄';
+      } else {
+        setManualHoliday('christmas');
+        msg.textContent = '圣诞节已开启 🎄 游戏区有圣诞树哦';
+        renderHolidayList();
+        holidayCloseTimer = setTimeout(closeHolidayMenu, 1500);
+      }
+    }
+  }
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeHolidayMenu(); }
+  });
+
+  renderHolidayList();
+  document.getElementById('holiday-btn').classList.toggle('active', !!manualHoliday);
+
+  // =========================================================
   // OROLOGIO: Italia e Cina in tempo reale
   // =========================================================
   function updateClocks(){
@@ -3860,7 +5017,7 @@
   function showGame(name){
     // se esci dal gioco dei cuori mentre sta girando, lo fermo e lo azzero
     if(name !== 'catch' && catchRunning){ resetCatchGame(); }
-    ['ttt','memory','nim','draw','catch','xmas'].forEach(function(g){
+    ['ttt','memory','nim','draw','catch','xmas','fw','wish','coupon'].forEach(function(g){
       document.getElementById('panel-'+g).classList.toggle('active', g === name);
       document.getElementById('tab-'+g).classList.toggle('active', g === name);
     });
